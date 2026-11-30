@@ -31,7 +31,6 @@ def valida_cpf(cpf):
         return print("CPF {} inválido: Todos os dígitos do CPF são iguais.".format(cpf))
 
     # Calcula os dois dígitos verificadores.
-    print(list(cpf[:9]))
     dv1 = calcula_dv(list(cpf[:9]), [10,9,8,7,6,5,4,3,2])
     dv2 = calcula_dv(list(cpf[:9] + str(dv1)), [11,10,9,8,7,6,5,4,3,2])
 
