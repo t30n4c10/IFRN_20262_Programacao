@@ -2,7 +2,7 @@ import hashlib # hash
 from itertools import product # Produto cartesiano
 
 # Senha alvo para o ataque de força bruta. 5 dígitos apenas para que o programa rode mais rápido.
-senha_alvo = hashlib.sha256("re26@".encode()).hexdigest()
+hash = hashlib.sha256("re26@".encode()).hexdigest()
 
 # Tamanho máximo das senhas a serem testadas
 tamanho_max = 5
@@ -19,8 +19,11 @@ caracteres = "!@#$%^&*()_+-=[]{}|;':\",./<>?"
 # Opcoes de busca. Será digitado pelo usuário.
 opcao = 0
 
-# Lista de palavras a ser digitada pelo usuário. Veja a funcao "dicionario".
-lista_palavras = []
+# Lista de palavras obtida do arquivo dicionario.txt. Cada palavra é uma linha do arquivo.
+# OBS: Como as senhas foram geradas anteriormente, não existem espaços em branco no inicio ou no fim de cada palavra.
+caminho_arquivo = "ProjetosFinais/dicionario.txt"
+with open(caminho_arquivo, "r") as arquivo:
+    lista_palavras = [linha.strip() for linha in arquivo.readlines()]
 
 def forca_bruta(alvo, opcoes, tamanho_maximo):
 
@@ -63,23 +66,27 @@ def forca_bruta(alvo, opcoes, tamanho_maximo):
                 print("Senha encontrada - {} - após {} tentativas.".format(senha_tentativa, contador_tentativas))
                 return senha_tentativa
         
-    print("Senha não encontrada.")
+    print("Senha não encontrada.\n")
     return None
 
-def dicionario(alvo, str, lista_palavras):
+def dicionario(alvo, lista_palavras):
+    # Verifica cada palavra na lista de palavras e se o hash da palavra corresponde ao hash alvo.
+    for palavra in lista_palavras:
 
-    # Verifica se o string fornecido pelo usuário é igual ao hash alvo. Se for, a senha foi encontrada.
-    # Se não for, adiciona a string à lista de palavras e continua a busca.
-    if hashlib.sha256(str.encode()).hexdigest() == alvo:
-        print("Senha encontrada - {} - após {} tentativas.".format(str,len(lista_palavras) + 1))
-        return str
-    else:
-        lista_palavras.append(str)
-        return None
+        # Calcula o hash da palavra
+        hash_palavra = hashlib.sha256(palavra.encode()).hexdigest()
+
+        # Compara o hash da palavra com o hash alvo
+        if hash_palavra == alvo:
+            print("Senha encontrada - {} - no dicionário de senhas.".format(palavra))
+            return palavra
+
+    print("Senha não encontrada.\n")
+    return None
 
 # Código principal.
 while 1 == 1:
-    print("Escolha uma opção de busca:")
+    print("Senha de teste gerada, favor usar uma das opções abaixo para tentar descobri-la.")
     print("OBS: As opções de força bruta podem demorar, tenha paciência.")
     print("1 - Força bruta - Apenas letras")
     print("2 - Força bruta - Letras e números")
@@ -93,18 +100,9 @@ while 1 == 1:
     if opcao == 5:
         break
     elif opcao in [1, 2, 3]:
-        resultado = forca_bruta(senha_alvo, opcao, tamanho_max)
+        resultado = forca_bruta(hash, opcao, tamanho_max)
     elif opcao == 4:
-        while 1 == 1:
-            teste = input("Digite a senha que deseja testar (ou pressione Enter para sair): ")
-            if teste == '':
-                break
-            if len(teste) > tamanho_max:
-                print("O tamanho da senha não é válido. Tente novamente.")
-            else:
-                resultado = dicionario(senha_alvo, teste, lista_palavras)
-                if resultado:
-                    break
+        resultado = dicionario(hash, lista_palavras)
 
     # Caso alguma das duas funções retorne um resultado (ou seja, a senha foi encontrada), o loop principal é interrompido.
     if resultado:
