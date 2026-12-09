@@ -1,13 +1,14 @@
 import hashlib # hash
 from itertools import product # Produto cartesiano
 
-# Senha alvo para o ataque de força bruta. 5 dígitos apenas para que o programa rode mais rápido.
-hash = hashlib.sha256("re26@".encode()).hexdigest()
+# Senha alvo para o ataque de força bruta.
+senha_alvo = "re26@"
+hash = hashlib.sha256(senha_alvo.encode()).hexdigest()
 
 # Tamanho máximo das senhas a serem testadas
 tamanho_max = 5
 
-# Letras
+# Letras (apenas minúsculas)
 letras = "abcdefghijklmnopqrstuvwxyz"
 
 # Números
@@ -22,8 +23,15 @@ opcao = 0
 # Lista de palavras obtida do arquivo dicionario.txt. Cada palavra é uma linha do arquivo.
 # OBS: Como as senhas foram geradas anteriormente, não existem espaços em branco no inicio ou no fim de cada palavra.
 caminho_arquivo = "ProjetosFinais/dicionario.txt"
-with open(caminho_arquivo, "r") as arquivo:
-    lista_palavras = [linha.strip() for linha in arquivo.readlines()]
+try:
+    with open(caminho_arquivo, "r") as arquivo:
+        lista_palavras = [linha.strip() for linha in arquivo.readlines()]
+except FileNotFoundError:
+    print("Erro: O arquivo de dicionário não foi encontrado. Verifique o caminho salvo na variável e tente novamente.")
+    raise SystemExit
+except PermissionError:
+    print("Erro: Sem permissão para acessar o arquivo de dicionário. Verifique as permissões do arquivo e tente novamente.")
+    raise SystemExit
 
 def forca_bruta(alvo, opcoes, tamanho_maximo):
 
@@ -94,19 +102,26 @@ while 1 == 1:
     print("4 - Dicionário de palavras")
     print("5 - Sair")
 
-    opcao = int(input("Digite a opção desejada: "))
+    try:
+        opcao = input("Digite a opção desejada: ")
+    except EOFError:
+        print("\\nEntrada encerrada. Programa finalizado.")
+        break
+
     resultado = None
 
-    if opcao == 5:
-        break
-    elif opcao in [1, 2, 3]:
-        resultado = forca_bruta(hash, opcao, tamanho_max)
-    elif opcao == 4:
-        resultado = dicionario(hash, lista_palavras)
+    if not opcao.isnumeric():
+        print("Opção inválida. Tente novamente.\n")
+    else:
+        opcao = int(opcao)
+
+        if opcao in [1, 2, 3]:
+            resultado = forca_bruta(hash, opcao, tamanho_max)
+        elif opcao == 4:
+            resultado = dicionario(hash, lista_palavras)
+        else:
+            print("Opção inválida. Tente novamente.\n")
 
     # Caso alguma das duas funções retorne um resultado (ou seja, a senha foi encontrada), o loop principal é interrompido.
     if resultado:
         break
-
-    else:
-        print("Opção inválida. Tente novamente.")
