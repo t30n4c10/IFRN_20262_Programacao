@@ -35,45 +35,42 @@ except PermissionError:
 
 def forca_bruta(alvo, opcoes, tamanho_maximo):
 
-    # Itera sobre todos os tamanhos possíveis de senha
-    for tamanho in range(1, tamanho_maximo + 1):
+    # Verifica quais caracteres podem ser usados na senha com base na opção escolhida pelo usuário.
+    if opcoes == 1:
+        caracteres_possiveis = letras
+    elif opcoes == 2:
+        caracteres_possiveis = letras + numeros
+    elif opcoes == 3:
+        caracteres_possiveis = letras + numeros + caracteres
 
-        # Verifica quais caracteres podem ser usados na senha com base na opção escolhida pelo usuário.
-        if opcoes == 1:
-            caracteres_possiveis = letras
-        elif opcoes == 2:
-            caracteres_possiveis = letras + numeros
-        elif opcoes == 3:
-            caracteres_possiveis = letras + numeros + caracteres
+    # Contador de tentativas
+    contador_tentativas = 0
 
-        # Contador de tentativas
-        contador_tentativas = 0
+    # Gera combinações somente com o tamanho definido em tamanho_maximo.
+    # O itertools.product repete o conjunto de caracteres pelo tamanho da senha.
+    #
+    # Exemplo: Se caracteres_possiveis = "abc" e tamanho_maximo = 2, o produto
+    # cartesiano gerará: ('a', 'a'), ('a', 'b'), ('a', 'c'), ('b', 'a'),
+    # ('b', 'b'), ('b', 'c'), ('c', 'a'), ('c', 'b'), ('c', 'c').
+    for tentativa in product(caracteres_possiveis, repeat=tamanho_maximo):
 
-        # Gera todas as combinações possíveis de caracteres para o tamanho atual
-        # O itertools.product é usado para gerar o produto cartesiano dos caracteres possíveis,
-        # repetido pelo tamanho da senha.
-        #
-        # Exemplo: Se caracteres_possiveis = "abc" e tamanho = 2, o produto cartesiano gerará:
-        # ('a', 'a'), ('a', 'b'), ('a', 'c'), ('b', 'a'), ('b', 'b'), ('b', 'c'), ('c', 'a'), ('c', 'b'), ('c', 'c')
-        for tentativa in product(caracteres_possiveis, repeat=tamanho):
+        # Incrementa o contador de tentativas
+        contador_tentativas += 1
 
-            # Incrementa o contador de tentativas
-            contador_tentativas += 1
+        # Teste. Apenas para visualizar o resultado do product.
+        #print(tentativa)
 
-            # Teste. Apenas para visualizar o resultado do product.
-            #print(tentativa)
+        # Concatena os caracteres para formar a senha
+        senha_tentativa = ''.join(tentativa)
 
-            # Concatena os caracteres para formar a senha
-            senha_tentativa = ''.join(tentativa)
+        # Calcula o hash da senha tentativa
+        hash_tentativa = hashlib.sha256(senha_tentativa.encode()).hexdigest()
 
-            # Calcula o hash da senha tentativa
-            hash_tentativa = hashlib.sha256(senha_tentativa.encode()).hexdigest()
-
-            # Compara o hash da tentativa com o hash alvo
-            if hash_tentativa == alvo:
-                print("Senha encontrada - {} - após {} tentativas.".format(senha_tentativa, contador_tentativas))
-                return senha_tentativa
-        
+        # Compara o hash da tentativa com o hash alvo
+        if hash_tentativa == alvo:
+            print("Senha encontrada - {} - após {} tentativas.".format(senha_tentativa, contador_tentativas))
+            return senha_tentativa
+    
     print("Senha não encontrada.\n")
     return None
 
@@ -102,12 +99,7 @@ while 1 == 1:
     print("4 - Dicionário de palavras")
     print("5 - Sair")
 
-    try:
-        opcao = input("Digite a opção desejada: ")
-    except EOFError:
-        print("\\nEntrada encerrada. Programa finalizado.")
-        break
-
+    opcao = input("Digite a opção desejada: ")
     resultado = None
 
     if not opcao.isnumeric():
@@ -119,6 +111,8 @@ while 1 == 1:
             resultado = forca_bruta(hash, opcao, tamanho_max)
         elif opcao == 4:
             resultado = dicionario(hash, lista_palavras)
+        elif opcao == 5:
+            break
         else:
             print("Opção inválida. Tente novamente.\n")
 
