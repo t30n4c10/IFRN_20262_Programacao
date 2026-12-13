@@ -1,4 +1,4 @@
-# 20261014040033 – Maria Cândida Xavier
+# 20261014040033 – Maria Cândida Xavier (foi ela que criou o código abaixo)
 # 20262014050001 – Bruno Teonácio dos Santos
 
 from NetSimul import rede
@@ -302,5 +302,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-#boa sorte pra entender isso teo, o codigozinho desgraçadokkkkkk
