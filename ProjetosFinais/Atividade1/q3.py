@@ -1,3 +1,6 @@
+# 20261014040033 – Maria Cândida Xavier
+# 20262014050001 – Bruno Teonácio dos Santos
+
 import random
 
 # Lista de 100 palavras de 5 letras (sem acentos).

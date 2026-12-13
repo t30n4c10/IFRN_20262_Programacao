@@ -1,3 +1,6 @@
+# 20261014040033 – Maria Cândida Xavier
+# 20262014050001 – Bruno Teonácio dos Santos
+
 import hashlib # hash
 from itertools import product # Produto cartesiano
 

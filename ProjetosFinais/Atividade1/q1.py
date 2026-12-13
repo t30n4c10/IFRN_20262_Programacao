@@ -1,3 +1,6 @@
+# 20261014040033 – Maria Cândida Xavier
+# 20262014050001 – Bruno Teonácio dos Santos
+
 def soma_numeros_impares_cartao(numeros):
     return sum(numeros)
 

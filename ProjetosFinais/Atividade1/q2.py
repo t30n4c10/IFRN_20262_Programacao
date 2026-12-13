@@ -1,3 +1,5 @@
+# 20261014040033 – Maria Cândida Xavier
+# 20262014050001 – Bruno Teonácio dos Santos
 
 def calcula_dv(digitos, fatores):
 
