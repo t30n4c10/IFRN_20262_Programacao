@@ -1,12 +1,9 @@
 import hashlib # hash
 from itertools import product # Produto cartesiano
 
-# Senha alvo para o ataque de força bruta.
+# Senha alvo para o ataque de força bruta. 5 dígitos para não demorar uma eternidade para encontrar.
 senha_alvo = "re26@"
 hash = hashlib.sha256(senha_alvo.encode()).hexdigest()
-
-# Tamanho máximo das senhas a serem testadas
-tamanho_max = 5
 
 # Letras (apenas minúsculas)
 letras = "abcdefghijklmnopqrstuvwxyz"
@@ -46,32 +43,31 @@ def forca_bruta(alvo, opcoes, tamanho_maximo):
     # Contador de tentativas
     contador_tentativas = 0
 
-    # Gera combinações somente com o tamanho definido em tamanho_maximo.
-    # O itertools.product repete o conjunto de caracteres pelo tamanho da senha.
-    #
-    # Exemplo: Se caracteres_possiveis = "abc" e tamanho_maximo = 2, o produto
-    # cartesiano gerará: ('a', 'a'), ('a', 'b'), ('a', 'c'), ('b', 'a'),
-    # ('b', 'b'), ('b', 'c'), ('c', 'a'), ('c', 'b'), ('c', 'c').
-    for tentativa in product(caracteres_possiveis, repeat=tamanho_maximo):
+    for tam in range(1, tamanho_maximo + 1):
 
-        # Incrementa o contador de tentativas
-        contador_tentativas += 1
+        # Gera combinações somente com o tamanho definido em tam.
+        # O itertools.product repete o conjunto de caracteres pelo tamanho da senha.
+        #
+        # Exemplo: Se caracteres_possiveis = "abc" e tam = 2, o produto
+        # cartesiano gerará: ('a', 'a'), ('a', 'b'), ('a', 'c'), ('b', 'a'),
+        # ('b', 'b'), ('b', 'c'), ('c', 'a'), ('c', 'b'), ('c', 'c').
+        for tentativa in product(caracteres_possiveis, repeat=tam):
 
-        # Teste. Apenas para visualizar o resultado do product.
-        #print(tentativa)
+            # Incrementa o contador de tentativas
+            contador_tentativas += 1
 
-        # Concatena os caracteres para formar a senha
-        senha_tentativa = ''.join(tentativa)
+            # Concatena os caracteres para formar a senha
+            senha_tentativa = ''.join(tentativa)
 
-        # Calcula o hash da senha tentativa
-        hash_tentativa = hashlib.sha256(senha_tentativa.encode()).hexdigest()
+            # Calcula o hash da senha tentativa
+            hash_tentativa = hashlib.sha256(senha_tentativa.encode()).hexdigest()
 
-        # Compara o hash da tentativa com o hash alvo
-        if hash_tentativa == alvo:
-            print("Senha encontrada - {} - após {} tentativas.".format(senha_tentativa, contador_tentativas))
-            return senha_tentativa
+            # Compara o hash da tentativa com o hash alvo
+            if hash_tentativa == alvo:
+                print("Senha encontrada - {} - após {} tentativas.".format(senha_tentativa, contador_tentativas))
+                return senha_tentativa
     
-    print("Senha não encontrada.\n")
+    print("Senha não encontrada usando o tamanho de senhas = {}.\n".format(tamanho_maximo))
     return None
 
 def dicionario(alvo, lista_palavras):
@@ -86,7 +82,7 @@ def dicionario(alvo, lista_palavras):
             print("Senha encontrada - {} - no dicionário de senhas.".format(palavra))
             return palavra
 
-    print("Senha não encontrada.\n")
+    print("Senha não encontrada no dicionário de senhas.\n")
     return None
 
 # Código principal.
@@ -108,7 +104,12 @@ while 1 == 1:
         opcao = int(opcao)
 
         if opcao in [1, 2, 3]:
-            resultado = forca_bruta(hash, opcao, tamanho_max)
+            tamanho_max_senhas = input("Digite o tamanho máximo das senhas a serem testadas (número de caracteres): ")
+
+            if not tamanho_max_senhas.isnumeric() or int(tamanho_max_senhas) <= 0:
+                print("Tamanho inválido. Tente novamente.\n")
+            else:
+                resultado = forca_bruta(hash, opcao, int(tamanho_max_senhas))
         elif opcao == 4:
             resultado = dicionario(hash, lista_palavras)
         elif opcao == 5:
