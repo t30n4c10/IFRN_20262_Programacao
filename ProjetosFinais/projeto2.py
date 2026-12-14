@@ -6,7 +6,7 @@ from itertools import product # Produto cartesiano
 
 # Senha alvo para o ataque de força bruta. 5 dígitos para não demorar uma eternidade para encontrar.
 senha_alvo = "re26@"
-hash = hashlib.sha256(senha_alvo.encode()).hexdigest()
+hash = hashlib.sha256(senha_alvo.encode()).hexdigest() #esse encode ai é p converter em bytes, e o hexdigest p hexadecimal
 
 # Letras (apenas minúsculas)
 letras = "abcdefghijklmnopqrstuvwxyz"
@@ -26,14 +26,14 @@ caminho_arquivo = "ProjetosFinais/dicionario.txt"
 try:
     with open(caminho_arquivo, "r") as arquivo:
         lista_palavras = [linha.strip() for linha in arquivo.readlines()]
-except FileNotFoundError:
+except FileNotFoundError: #tratamento de erro ne bbs
     print("Erro: O arquivo de dicionário não foi encontrado. Verifique o caminho salvo na variável e tente novamente.")
     raise SystemExit
 except PermissionError:
     print("Erro: Sem permissão para acessar o arquivo de dicionário. Verifique as permissões do arquivo e tente novamente.")
     raise SystemExit
 
-def forca_bruta(alvo, opcoes, tamanho_maximo):
+def forca_bruta(alvo, opcoes, tamanho_maximo): #alvo é pra receber o hash, opçoes é 1,2,3 e tamanho max é o input do usuario
 
     # Verifica quais caracteres podem ser usados na senha com base na opção escolhida pelo usuário.
     if opcoes == 1:
@@ -112,12 +112,12 @@ while 1 == 1:
             if not tamanho_max_senhas.isnumeric() or int(tamanho_max_senhas) <= 0:
                 print("Tamanho inválido. Tente novamente.\n")
             else:
-                resultado = forca_bruta(hash, opcao, int(tamanho_max_senhas))
-        elif opcao == 4:
+                resultado = forca_bruta(hash, opcao, int(tamanho_max_senhas)) #aqui ele tenta pela aquela 1 funçao la
+        elif opcao == 4: #aqui é quando num da certo
             resultado = dicionario(hash, lista_palavras)
-        elif opcao == 5:
-            break
-        else:
+        elif opcao == 5: #num da certo dnv
+            break #parô
+        else: 
             print("Opção inválida. Tente novamente.\n")
 
     # Caso alguma das duas funções retorne um resultado (ou seja, a senha foi encontrada), o loop principal é interrompido.
